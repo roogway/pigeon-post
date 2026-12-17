@@ -1,10 +1,5 @@
-import { createClient } from '@supabase/supabase-js'
+import { getSupabase } from '@/lib/supabase'
 import { nanoid } from 'nanoid'
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-)
 
 export async function POST(request) {
   try {
@@ -16,7 +11,7 @@ export async function POST(request) {
 
     const id = nanoid(8)
 
-    const { error } = await supabase
+    const { error } = await getSupabase()
       .from('deliveries')
       .insert({
         id,

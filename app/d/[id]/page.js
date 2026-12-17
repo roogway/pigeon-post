@@ -1,16 +1,11 @@
 import { deliveryUrl } from '@/lib/urls'
-import { createClient } from '@supabase/supabase-js'
+import { getSupabase } from '@/lib/supabase'
 import ReceiverClient from './ReceiverClient'
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-)
 
 export async function generateMetadata({ params }) {
   const { id } = params
   
-  const { data } = await supabase
+  const { data } = await getSupabase()
     .from('deliveries')
     .select('*')
     .eq('id', id)
@@ -53,7 +48,7 @@ export async function generateMetadata({ params }) {
 export default async function DeliveryPage({ params }) {
   const { id } = params
 
-  const { data, error } = await supabase
+  const { data, error } = await getSupabase()
     .from('deliveries')
     .select('*')
     .eq('id', id)
