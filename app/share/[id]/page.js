@@ -1,5 +1,6 @@
 'use client'
 
+import { deliveryUrl } from '@/lib/urls'
 import React, { useState } from 'react'
 import { useParams } from 'next/navigation'
 import { Background, FloatingClouds, Header, Footer, AboutModal, GlobalStyles } from '@/lib/components'
@@ -10,7 +11,7 @@ export default function SharePage() {
   const [showAbout, setShowAbout] = useState(false)
   
   const shareUrl = typeof window !== 'undefined' 
-    ? `${window.location.origin}/d/${params.id}`
+    ? deliveryUrl(params.id, window.location.origin)
     : ''
 
   const handleCopy = async () => {

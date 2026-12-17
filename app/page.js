@@ -1,5 +1,6 @@
 'use client'
 
+import { deliveryUrl } from '@/lib/urls'
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { 
@@ -349,7 +350,7 @@ function HomeContent() {
       const data = await response.json()
       
       if (data.id) {
-        const link = `${window.location.origin}/d/${data.id}`
+        const link = deliveryUrl(data.id, window.location.origin)
         setShareLink(link)
       }
     } catch (err) {
