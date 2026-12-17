@@ -1,15 +1,11 @@
-import { createClient } from '@supabase/supabase-js'
+import { deliveryUrl } from '@/lib/urls'
+import { getSupabase } from '@/lib/supabase'
 import ReceiverClient from './ReceiverClient'
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-)
 
 export async function generateMetadata({ params }) {
   const { id } = params
   
-  const { data } = await supabase
+  const { data } = await getSupabase()
     .from('deliveries')
     .select('*')
     .eq('id', id)
@@ -22,11 +18,11 @@ export async function generateMetadata({ params }) {
       openGraph: {
         title: `${data.recipient_name} - You have a Pigeon Post!`,
         description: 'Someone sent you a pixel gift via carrier pigeon! 🐦',
-        url: `https://pigeon-post-omega.vercel.app/d/${id}`,
+        url: deliveryUrl(id),
         siteName: 'Pigeon Post',
         images: [
           {
-            url: 'https://pigeon-post-omega.vercel.app/og-image.png',
+            url: '/og-image.png',
             width: 1200,
             height: 630,
             alt: 'Pigeon Post - You have a gift!',
@@ -38,7 +34,7 @@ export async function generateMetadata({ params }) {
         card: 'summary_large_image',
         title: `${data.recipient_name} - You have a Pigeon Post!`,
         description: 'Someone sent you a pixel gift via carrier pigeon! 🐦',
-        images: ['https://pigeon-post-omega.vercel.app/og-image.png'],
+        images: ['/og-image.png'],
       },
     }
   }
@@ -52,7 +48,7 @@ export async function generateMetadata({ params }) {
 export default async function DeliveryPage({ params }) {
   const { id } = params
 
-  const { data, error } = await supabase
+  const { data, error } = await getSupabase()
     .from('deliveries')
     .select('*')
     .eq('id', id)

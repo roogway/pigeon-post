@@ -1,8 +1,10 @@
 'use client'
 
+import { deliveryUrl } from '@/lib/urls'
 import React, { useState } from 'react'
 import { useParams } from 'next/navigation'
-import { Background, FloatingClouds, Header, Footer, AboutModal, GlobalStyles } from '@/lib/components'
+import { BACKGROUND } from '@/lib/assets'
+import { FloatingClouds, Header, Footer, AboutModal, GlobalStyles } from '@/lib/components'
 
 export default function SharePage() {
   const params = useParams()
@@ -10,7 +12,7 @@ export default function SharePage() {
   const [showAbout, setShowAbout] = useState(false)
   
   const shareUrl = typeof window !== 'undefined' 
-    ? `${window.location.origin}/d/${params.id}`
+    ? deliveryUrl(params.id, window.location.origin)
     : ''
 
   const handleCopy = async () => {
@@ -52,7 +54,7 @@ export default function SharePage() {
   return (
     <div className="relative min-h-screen w-full overflow-hidden font-pixel">
       <GlobalStyles />
-      <Background />
+      <div aria-hidden="true" className="absolute inset-0 bg-cover bg-bottom" style={{ backgroundImage: `url(${BACKGROUND})`, imageRendering: 'pixelated' }} />
       <FloatingClouds />
       <Header onAboutClick={() => setShowAbout(true)} />
       <Footer />
